@@ -12,7 +12,17 @@ val localPropertiesFile = rootProject.file("local.properties")
 if (localPropertiesFile.exists()) {
     localPropertiesFile.reader(Charsets.UTF_8).use { localProperties.load(it) }
 }
-val mapsApiKey: String = localProperties.getProperty("MAPS_API_KEY") ?: ""
+val mapsKeyFile = rootProject.file("maps_api_key.properties")
+val mapsKeyFromFile =
+    if (mapsKeyFile.exists()) {
+        Properties().apply {
+            mapsKeyFile.reader(Charsets.UTF_8).use { load(it) }
+        }.getProperty("MAPS_API_KEY")
+    } else {
+        null
+    }
+val mapsApiKey: String =
+    localProperties.getProperty("MAPS_API_KEY") ?: mapsKeyFromFile ?: ""
 
 android {
     namespace = "com.example.prototype_health_center"
