@@ -199,7 +199,7 @@ class _PostoHeroFoto extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final url = postoFotoUrlFake(posto);
+    final fotoAsset = postoFotoAssetPath(posto);
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
@@ -208,26 +208,10 @@ class _PostoHeroFoto extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.network(
-              url,
+            Image.asset(
+              fotoAsset,
               fit: BoxFit.cover,
               gaplessPlayback: true,
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
-                return ColoredBox(
-                  color: cs.surfaceContainerHigh,
-                  child: Center(
-                    child: SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.5,
-                        color: cs.primary.withValues(alpha: 0.7),
-                      ),
-                    ),
-                  ),
-                );
-              },
               errorBuilder: (_, __, ___) => ColoredBox(
                 color: cs.surfaceContainerHighest,
                 child: Column(

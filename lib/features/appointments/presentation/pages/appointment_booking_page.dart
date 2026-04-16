@@ -135,6 +135,7 @@ class _AppointmentBookingView extends StatelessWidget {
               children: [
                 _BookingBar(
                   title: "Agendar consulta",
+                  subtitle: "Escolha data e horário na unidade",
                   onBack: () => Navigator.of(context).maybePop(),
                 ),
                 Expanded(
@@ -297,37 +298,58 @@ class _AppointmentBookingView extends StatelessWidget {
 }
 
 class _BookingBar extends StatelessWidget {
-  const _BookingBar({
-    required this.title,
-    required this.onBack,
-  });
+  const _BookingBar({required this.title, this.subtitle, required this.onBack});
 
   final String title;
+  final String? subtitle;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 8, 12),
+      padding: const EdgeInsets.fromLTRB(8, 8, 16, 10),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           IconButton(
             onPressed: onBack,
             icon: const Icon(Icons.arrow_back_rounded),
             style: IconButton.styleFrom(
-              backgroundColor: cs.surfaceContainerHigh,
               foregroundColor: cs.onSurface,
+              padding: const EdgeInsets.all(10),
+              minimumSize: const Size(40, 40),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
           Expanded(
-            child: Text(
-              title,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.25,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.35,
+                      height: 1.25,
+                    ),
                   ),
+                  if (subtitle != null && subtitle!.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle!,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: cs.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ],
@@ -345,15 +367,13 @@ class _PostoBookingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final url = postoFotoUrlFake(posto, width: 260, height: 180);
+    final fotoAsset = postoFotoAssetPath(posto);
 
     return DecoratedBox(
       decoration: BoxDecoration(
         color: cs.surfaceContainerLow,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: cs.outlineVariant.withValues(alpha: 0.45),
-        ),
+        border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.45)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -371,83 +391,67 @@ class _PostoBookingCard extends StatelessWidget {
             children: [
               SizedBox(
                 width: 108,
-                child: Image.network(
-                  url,
+                child: Image.asset(
+                  fotoAsset,
                   fit: BoxFit.cover,
                   gaplessPlayback: true,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return ColoredBox(
-                    color: cs.surfaceContainerHigh,
-                    child: Center(
-                      child: SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: cs.primary.withValues(alpha: 0.6),
-                        ),
-                      ),
+                  errorBuilder: (_, __, ___) => ColoredBox(
+                    color: cs.surfaceContainerHighest,
+                    child: Icon(
+                      Icons.local_hospital_rounded,
+                      size: 36,
+                      color: cs.primary.withValues(alpha: 0.45),
                     ),
-                  );
-                },
-                errorBuilder: (_, __, ___) => ColoredBox(
-                  color: cs.surfaceContainerHighest,
-                  child: Icon(
-                    Icons.local_hospital_rounded,
-                    size: 36,
-                    color: cs.primary.withValues(alpha: 0.45),
                   ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(
-                          Icons.local_hospital_outlined,
-                          size: 18,
-                          color: cs.primary,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          "Unidade",
-                          style: theme.textTheme.labelLarge?.copyWith(
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.local_hospital_outlined,
+                            size: 18,
                             color: cs.primary,
-                            fontWeight: FontWeight.w600,
                           ),
+                          const SizedBox(width: 6),
+                          Text(
+                            "Unidade",
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: cs.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        posto.nome,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          height: 1.25,
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      posto.nome,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.25,
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      posto.endereco,
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: cs.onSurfaceVariant,
-                        height: 1.35,
+                      const SizedBox(height: 6),
+                      Text(
+                        posto.endereco,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: cs.onSurfaceVariant,
+                          height: 1.35,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
@@ -455,10 +459,7 @@ class _PostoBookingCard extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({
-    required this.icon,
-    required this.text,
-  });
+  const _SectionTitle({required this.icon, required this.text});
 
   final IconData icon;
   final String text;
@@ -473,9 +474,9 @@ class _SectionTitle extends StatelessWidget {
         Text(
           text,
           style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.2,
-              ),
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.2,
+          ),
         ),
       ],
     );

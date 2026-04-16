@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:google_fonts/google_fonts.dart";
 
 abstract final class AppTheme {
   static const Color brand = Color(0xFF0F766E);
@@ -28,6 +29,8 @@ abstract final class AppTheme {
       visualDensity: VisualDensity.standard,
     );
 
+    final textTheme = GoogleFonts.plusJakartaSansTextTheme(base.textTheme);
+
     const blurve = BorderRadius.all(Radius.circular(16));
     const blurveLg = BorderRadius.all(Radius.circular(22));
 
@@ -40,36 +43,31 @@ abstract final class AppTheme {
         backgroundColor: scheme.surfaceContainerLowest,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
-        titleTextStyle: base.textTheme.titleMedium?.copyWith(
+        titleTextStyle: textTheme.titleMedium?.copyWith(
+          fontSize: 18,
           fontWeight: FontWeight.w600,
           color: scheme.onSurface,
-          letterSpacing: -0.15,
+          letterSpacing: -0.2,
         ),
       ),
-      textTheme: base.textTheme.copyWith(
-        headlineSmall: base.textTheme.headlineSmall?.copyWith(
+      textTheme: textTheme.copyWith(
+        headlineSmall: textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.w600,
           letterSpacing: -0.35,
           height: 1.2,
           color: scheme.onSurface,
         ),
-        titleLarge: base.textTheme.titleLarge?.copyWith(
+        titleLarge: textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
         ),
-        titleMedium: base.textTheme.titleMedium?.copyWith(
+        titleMedium: textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.w600,
         ),
-        bodyLarge: base.textTheme.bodyLarge?.copyWith(
-          fontSize: 16,
-          height: 1.45,
-        ),
-        bodyMedium: base.textTheme.bodyMedium?.copyWith(
-          fontSize: 15,
-          height: 1.45,
-        ),
-        bodySmall: base.textTheme.bodySmall?.copyWith(height: 1.4),
-        labelLarge: base.textTheme.labelLarge?.copyWith(
+        bodyLarge: textTheme.bodyLarge?.copyWith(fontSize: 16, height: 1.45),
+        bodyMedium: textTheme.bodyMedium?.copyWith(fontSize: 15, height: 1.45),
+        bodySmall: textTheme.bodySmall?.copyWith(height: 1.4),
+        labelLarge: textTheme.labelLarge?.copyWith(
           fontWeight: FontWeight.w600,
           letterSpacing: 0.1,
         ),
@@ -91,7 +89,7 @@ abstract final class AppTheme {
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
-          return TextStyle(
+          return GoogleFonts.plusJakartaSans(
             fontSize: 12,
             height: 1.15,
             letterSpacing: 0.1,
@@ -119,7 +117,10 @@ abstract final class AppTheme {
           shadowColor: Colors.transparent,
           minimumSize: const Size.fromHeight(52),
           padding: const EdgeInsets.symmetric(horizontal: 24),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.plusJakartaSans(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
           shape: const RoundedRectangleBorder(borderRadius: blurve),
         ),
       ),
@@ -129,14 +130,20 @@ abstract final class AppTheme {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           foregroundColor: scheme.primary,
           side: BorderSide(color: scheme.outline.withValues(alpha: 0.9)),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          textStyle: GoogleFonts.plusJakartaSans(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
           shape: const RoundedRectangleBorder(borderRadius: blurve),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: scheme.primary,
-          textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+          textStyle: GoogleFonts.plusJakartaSans(
+            fontWeight: FontWeight.w600,
+            fontSize: 15,
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -163,7 +170,7 @@ abstract final class AppTheme {
         errorBorder: OutlineInputBorder(
           borderRadius: const BorderRadius.all(Radius.circular(16)),
         ),
-        labelStyle: TextStyle(
+        labelStyle: GoogleFonts.plusJakartaSans(
           color: scheme.onSurfaceVariant,
           fontWeight: FontWeight.w500,
         ),
@@ -182,7 +189,7 @@ abstract final class AppTheme {
         elevation: 0,
         backgroundColor: const Color(0xFF263330),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        contentTextStyle: const TextStyle(
+        contentTextStyle: GoogleFonts.plusJakartaSans(
           color: Colors.white,
           fontSize: 15,
           height: 1.35,
